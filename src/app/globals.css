@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #ffffff;
+    --foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    /* Назначаем Poppins основным шрифтом для класса font-sans */
+    --font-sans: var(--font-poppins);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    /* Устанавливаем Poppins шрифтом по умолчанию для всего body */
+    font-family: var(--font-poppins), sans-serif;
 }
+
+/* Ваши кастомные классы для весов (опционально, так как в Tailwind есть font-thin, font-bold и т.д.) */
+.poppins-thin { font-family: var(--font-poppins); font-weight: 100; font-style: normal; }
+.poppins-regular { font-family: var(--font-poppins); font-weight: 400; font-style: normal; }
+.poppins-bold { font-family: var(--font-poppins); font-weight: 700; font-style: normal; }
+/* ... и остальные классы по аналогии ... */
